@@ -207,8 +207,8 @@ fun GeneratorScreen(
                         .testTag("story_input_textfield"),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = CrimsonPrimary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.surfaceVariant,
+                        focusedBorderColor = SleekPrimary,
+                        unfocusedBorderColor = SleekBorder,
                         focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
                     )
@@ -243,7 +243,7 @@ fun GeneratorScreen(
                         Icon(
                             imageVector = Icons.Default.Tune,
                             contentDescription = null,
-                            tint = GoldSecondary,
+                            tint = SleekPrimary,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -251,14 +251,14 @@ fun GeneratorScreen(
                             text = "Lighting & Emotion Fine-Tuner",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
-                            color = GoldSecondary
+                            color = SleekPrimary
                         )
                     }
 
                     Icon(
                         imageVector = if (showFineTuner) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                         contentDescription = null,
-                        tint = GoldSecondary
+                        tint = SleekPrimary
                     )
                 }
 
@@ -279,8 +279,8 @@ fun GeneratorScreen(
                                     onClick = { onLightingChanged(light) },
                                     label = { Text(light, fontSize = 11.sp) },
                                     colors = FilterChipDefaults.filterChipColors(
-                                        selectedContainerColor = GoldSecondary,
-                                        selectedLabelColor = DarkBackground
+                                        selectedContainerColor = SleekPrimary,
+                                        selectedLabelColor = Color.White
                                     )
                                 )
                             }
@@ -302,7 +302,7 @@ fun GeneratorScreen(
                                 onClick = { onEmotionChanged(null) },
                                 label = { Text("Auto-Detect", fontSize = 11.sp) },
                                 colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = CrimsonPrimary,
+                                    selectedContainerColor = SleekPrimary,
                                     selectedLabelColor = Color.White
                                 )
                             )
@@ -327,7 +327,7 @@ fun GeneratorScreen(
                         .fillMaxWidth()
                         .height(52.dp)
                         .testTag("generate_thumbnail_prompt_btn"),
-                    colors = ButtonDefaults.buttonColors(containerColor = CrimsonPrimary),
+                    colors = ButtonDefaults.buttonColors(containerColor = SleekPrimary),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     if (isAnalyzing) {
@@ -342,14 +342,15 @@ fun GeneratorScreen(
                         Icon(
                             imageVector = Icons.Default.AutoAwesome,
                             contentDescription = null,
-                            tint = GoldSecondary,
+                            tint = Color.White,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "GENERATE YOUTUBE THUMBNAIL PROMPT",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Black
+                            text = "GENERATE YOUTUBE THUMBNAIL & PROMPT",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White
                         )
                     }
                 }
@@ -373,11 +374,13 @@ fun GeneratorScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Section 2: 5 Short Urdu Thumbnail Text Options
+                // Section 2: 5 High-CTR English Thumbnail Overlay Hooks
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(16.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, SleekBorder),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(
@@ -386,20 +389,20 @@ fun GeneratorScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "5 Short Urdu Thumbnail Texts",
+                                text = "High-CTR English YouTube Text Hooks",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = GoldSecondary
+                                color = SleekPrimary
                             )
                             Surface(
-                                color = CrimsonPrimary.copy(alpha = 0.2f),
+                                color = SleekPrimary.copy(alpha = 0.1f),
                                 shape = RoundedCornerShape(8.dp)
                             ) {
                                 Text(
-                                    text = "2-5 Words • Clickable",
+                                    text = "2-5 Words • High CTR",
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = CrimsonPrimary,
+                                    color = SleekPrimary,
                                     fontWeight = FontWeight.Bold
                                 )
                             }

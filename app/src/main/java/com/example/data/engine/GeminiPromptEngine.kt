@@ -83,8 +83,8 @@ object GeminiPromptEngine {
 
         val negativePrompt = "No movie poster style, no close-up portraits, no camera lens effects, no extreme camera perspective, no fish-eye view, no cropped heads, no cut off hands, no extra fingers, no extra limbs, no duplicate characters, no blurry faces, no deformed anatomy, no modern clothing, no modern buildings, no watermarks, no logos, no text inside image, no random glowing energy, no cluttered composition, no low quality, no oversaturated poster typography."
 
-        // 6. Generate 5 Short Urdu YouTube Thumbnail Text Options (2-5 words each)
-        val urduOptions = generateUrduOptionsForEmotion(emotion, lower)
+        // 6. Generate 5 Short English YouTube Thumbnail Text Overlay Hooks (2-5 words each)
+        val textHookOptions = generateTextOptionsForEmotion(emotion, lower)
 
         return StoryAnalysisResult(
             hero = hero,
@@ -98,32 +98,33 @@ object GeminiPromptEngine {
             clickableScene = clickableScene,
             generatedPrompt = promptText,
             negativePrompt = negativePrompt,
-            urduTextOptions = urduOptions
+            urduTextOptions = textHookOptions,
+            englishHookOptions = textHookOptions
         )
     }
 
-    private fun generateUrduOptionsForEmotion(emotion: String, storyLower: String): List<UrduTextOption> {
+    private fun generateTextOptionsForEmotion(emotion: String, storyLower: String): List<UrduTextOption> {
         return when {
             storyLower.contains("king") || storyLower.contains("royal") -> listOf(
-                UrduTextOption(1, "بادشاہ کا آخری راز", "Badshah Ka Aakhri Raaz", "The King's Final Secret", "Mysterious"),
-                UrduTextOption(2, "محل کا خوفناک سچ", "Mahal Ka Khofnak Sach", "The Palace's Terrifying Truth", "Shocking"),
-                UrduTextOption(3, "دوست یا غدار؟", "Dost Ya Gaddar?", "Friend or Traitor?", "Suspenseful"),
-                UrduTextOption(4, "وہ رات کیا ہوا؟", "Woh Raat Kya Hua?", "What Happened That Night?", "High-Stakes"),
-                UrduTextOption(5, "قسمت کا دردناک موڑ", "Qismat Ka Dardnak Mor", "Painful Twist of Fate", "Emotional")
+                UrduTextOption(1, "بادشاہ کا آخری راز", "Badshah Ka Aakhri Raaz", "The King's Final Secret", "THE KING'S FINAL SECRET", "Mysterious"),
+                UrduTextOption(2, "محل کا خوفناک سچ", "Mahal Ka Khofnak Sach", "The Palace's Terrifying Truth", "SHOCKING PALACE SECRET!", "Shocking"),
+                UrduTextOption(3, "دوست یا غدار؟", "Dost Ya Gaddar?", "Friend or Traitor?", "FRIEND OR TRAITOR?", "Suspenseful"),
+                UrduTextOption(4, "وہ رات کیا ہوا؟", "Woh Raat Kya Hua?", "What Happened That Night?", "WHAT HAPPENED THAT NIGHT?", "High-Stakes"),
+                UrduTextOption(5, "قسمت کا دردناک موڑ", "Qismat Ka Dardnak Mor", "Painful Twist of Fate", "THE UNTOLD TRUTH!", "Emotional")
             )
             storyLower.contains("village") || storyLower.contains("poor") -> listOf(
-                UrduTextOption(1, "غریب لڑکے کا راز", "Ghareeb Ladke Ka Raaz", "The Poor Boy's Secret", "Mysterious"),
-                UrduTextOption(2, "گاؤں کی خوفناک سچائی", "Gaon Ki Khofnak Sachai", "The Village's Terrifying Truth", "Shocking"),
-                UrduTextOption(3, "صندوق میں کیا تھا؟", "Sandook Mein Kya Tha?", "What Was Inside the Chest?", "Suspenseful"),
-                UrduTextOption(4, "ماں کا آخری فیصلہ", "Maan Ka Aakhri Faisla", "Mother's Final Decision", "Emotional"),
-                UrduTextOption(5, "سچی کہانی کا سچ", "Sachi Kahani Ka Sach", "Truth of the True Story", "High-Stakes")
+                UrduTextOption(1, "غریب لڑکے کا راز", "Ghareeb Ladke Ka Raaz", "The Poor Boy's Secret", "THE SECRET IN THE CHEST!", "Mysterious"),
+                UrduTextOption(2, "گاؤں کی خوفناک سچائی", "Gaon Ki Khofnak Sachai", "The Village's Terrifying Truth", "SHOCKING VILLAGE REVELATION!", "Shocking"),
+                UrduTextOption(3, "صندوق میں کیا تھا؟", "Sandook Mein Kya Tha?", "What Was Inside the Chest?", "NEVER OPEN THIS CHEST!", "Suspenseful"),
+                UrduTextOption(4, "ماں کا آخری فیصلہ", "Maan Ka Aakhri Faisla", "Mother's Final Decision", "MOTHER's SACRIFICE!", "Emotional"),
+                UrduTextOption(5, "سچی کہانی کا سچ", "Sachi Kahani Ka Sach", "Truth of the True Story", "THE FORBIDDEN TRUTH!", "High-Stakes")
             )
             else -> listOf(
-                UrduTextOption(1, "خوفناک انکشاف!", "Khofnak Inkashaf!", "Terrifying Revelation!", "Shocking"),
-                UrduTextOption(2, "وہ سچ جو چھپایا گیا", "Woh Sach Jo Chupaya Gaya", "The Truth That Was Hidden", "Mysterious"),
-                UrduTextOption(3, "آخری رات کی کہانی", "Aakhri Raat Ki Kahani", "Story of the Final Night", "Suspenseful"),
-                UrduTextOption(4, "قسمت کا عبرتناک انجام", "Qismat Ka Ibratnak Anjam", "Tragic Fate Outcome", "Emotional"),
-                UrduTextOption(5, "دھوکے کی دردناک داستان", "Dhoke Ki Dardnak Dastan", "Painful Tale of Betrayal", "High-Stakes")
+                UrduTextOption(1, "خوفناک انکشاف!", "Khofnak Inkashaf!", "Terrifying Revelation!", "TERRIFYING REVELATION!", "Shocking"),
+                UrduTextOption(2, "وہ سچ جو چھپایا گیا", "Woh Sach Jo Chupaya Gaya", "The Truth That Was Hidden", "THE HIDDEN TRUTH EXPOSED!", "Mysterious"),
+                UrduTextOption(3, "آخری رات کی کہانی", "Aakhri Raat Ki Kahani", "Story of the Final Night", "WHAT HAPPENED LAST NIGHT?", "Suspenseful"),
+                UrduTextOption(4, "قسمت کا عبرتناک انجام", "Qismat Ka Ibratnak Anjam", "Tragic Fate Outcome", "DO NOT WATCH ALONE!", "Emotional"),
+                UrduTextOption(5, "دھوکے کی دردناک داستان", "Dhoke Ki Dardnak Dastan", "Painful Tale of Betrayal", "THE FATAL BETRAYAL!", "High-Stakes")
             )
         }
     }

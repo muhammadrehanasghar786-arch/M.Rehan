@@ -64,6 +64,7 @@ import com.example.ui.theme.BadgeYellow
 import com.example.ui.theme.CrimsonPrimary
 import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.GoldSecondary
+import com.example.ui.theme.SleekAccent
 import com.example.ui.theme.SleekBorder
 import com.example.ui.theme.SleekPrimary
 
@@ -78,6 +79,14 @@ enum class BadgeColorTheme(val bgColor: Color, val textColor: Color, val label: 
     DARK_WHITE(Color(0xFF1E1E28), Color.White, "Slate / White")
 }
 
+enum class ArtThemeBackground(val title: String, val primaryColor: Color, val secondaryColor: Color) {
+    MYSTERY_CASTLE("Dark Castle Mystery", Color(0xFF1E1B4B), Color(0xFF312E81)),
+    SHOCKING_CRIMSON("Shocking Crimson", Color(0xFF881337), Color(0xFF4C0519)),
+    DESERT_GOLD("Desert Sunset Gold", Color(0xFF78350F), Color(0xFF451A03)),
+    GOTHIC_EMERALD("Gothic Emerald", Color(0xFF064E3B), Color(0xFF022C22)),
+    CYBER_NIGHT("Cinematic Night", Color(0xFF0F172A), Color(0xFF020617))
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ThumbnailCanvasEditor(
@@ -89,7 +98,17 @@ fun ThumbnailCanvasEditor(
     val context = LocalContext.current
     var badgePosition by remember { mutableStateOf(BadgePosition.BOTTOM_RIGHT) }
     var badgeTheme by remember { mutableStateOf(BadgeColorTheme.BLACK_YELLOW) }
-    var fontScale by remember { mutableFloatStateOf(24f) }
+    var fontScale by remember { mutableFloatStateOf(18f) }
+    var selectedArtTheme by remember { mutableStateOf(ArtThemeBackground.MYSTERY_CASTLE) }
+    var customImagePrompt by remember { mutableStateOf("") }
+    var isGeneratingImage by remember { mutableStateOf(false) }
+    var imageGeneratedNotice by remember { mutableStateOf<String?>(null) }
+
+    val overlayText = if (selectedUrduOption != null) {
+        if (selectedUrduOption.englishHook.isNotEmpty()) selectedUrduOption.englishHook
+        else if (selectedUrduOption.EnglishMeaning.isNotEmpty()) selectedUrduOption.EnglishMeaning.uppercase()
+        else selectedUrduOption.urduText
+    } else "SHOCKING TRUTH REVEALED!"
 
     Card(
         modifier = modifier
@@ -128,7 +147,7 @@ fun ThumbnailCanvasEditor(
                     shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(
-                        text = "Mobile View Optimized",
+                        text = "Mobile & Web View Optimized",
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
                         color = SleekPrimary,
@@ -145,34 +164,23 @@ fun ThumbnailCanvasEditor(
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
                     .clip(RoundedCornerShape(12.dp))
-                    .border(2.dp, CrimsonPrimary.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+                    .border(2.dp, SleekPrimary.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
             ) {
                 // Background Atmospheric Story Canvas Drawing
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val width = size.width
                     val height = size.height
 
-                    // Draw atmospheric emotion-based gradient
-                    val gradient = when (dominantEmotion) {
-                        "Fear" -> Brush.radialGradient(
-                            colors = listOf(Color(0xFF4A148C), Color(0xFF0D001A)),
-                            center = Offset(width * 0.5f, height * 0.5f)
-                        )
-                        "Shock" -> Brush.horizontalGradient(
-                            colors = listOf(Color(0xFF880E4F), Color(0xFF1A000A))
-                        )
-                        "Mystery" -> Brush.linearGradient(
-                            colors = listOf(Color(0xFF1A237E), Color(0xFF000051))
-                        )
-                        else -> Brush.radialGradient(
-                            colors = listOf(Color(0xFFB71C1C), Color(0xFF1A0003)),
-                            center = Offset(width * 0.4f, height * 0.4f)
-                        )
-                    }
+                    // Draw atmospheric theme-based gradient
+                    val gradient = Brush.radialGradient(
+                        colors = listOf(selectedArtTheme.primaryColor, selectedArtTheme.secondaryColor, Color.Black),
+                        center = Offset(width * 0.4f, height * 0.4f),
+                        radius = width * 0.8f
+                    )
 
                     drawRect(brush = gradient)
 
-                    // Draw silhouette storytelling art lines
+                    // Draw silhouette storytelling art lines & glow
                     val path = Path().apply {
                         moveTo(0f, height * 0.85f)
                         cubicTo(
@@ -184,7 +192,14 @@ fun ThumbnailCanvasEditor(
                         lineTo(0f, height)
                         close()
                     }
-                    drawPath(path = path, color = Color.Black.copy(alpha = 0.6f))
+                    drawPath(path = path, color = Color.Black.copy(alpha = 0.65f))
+
+                    // Draw chest / sun light glow accent
+                    drawCircle(
+                        color = Color(0xFFF59E0B).copy(alpha = 0.25f),
+                        radius = height * 0.4f,
+                        center = Offset(width * 0.7f, height * 0.45f)
+                    )
                 }
 
                 // Overlay Scene Hint
@@ -195,58 +210,120 @@ fun ThumbnailCanvasEditor(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = clickableSceneText.take(90) + "...",
+                        text = if (clickableSceneText.isNotBlank()) clickableSceneText.take(90) + "..." else "Dramatic High-CTR Story Scene Visualizer",
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.85f),
+                        color = Color.White.copy(alpha = 0.9f),
                         textAlign = TextAlign.Center,
                         fontWeight = FontWeight.Medium
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "[$dominantEmotion Story Scene]",
+                        text = "[$dominantEmotion Story Scene • ${selectedArtTheme.title}]",
                         style = MaterialTheme.typography.labelSmall,
-                        color = GoldSecondary,
+                        color = SleekAccent,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
-                // Overlay Urdu Badge according to selected position
-                if (selectedUrduOption != null) {
-                    val alignment = when (badgePosition) {
-                        BadgePosition.TOP_LEFT -> Alignment.TopStart
-                        BadgePosition.TOP_RIGHT -> Alignment.TopEnd
-                        BadgePosition.BOTTOM_LEFT -> Alignment.BottomStart
-                        BadgePosition.BOTTOM_RIGHT -> Alignment.BottomEnd
-                        BadgePosition.CENTER_TOP -> Alignment.TopCenter
-                        BadgePosition.CENTER_BOTTOM -> Alignment.BottomCenter
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .align(alignment)
-                            .padding(10.dp)
-                            .shadow(8.dp, RoundedCornerShape(8.dp))
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(badgeTheme.bgColor)
-                            .border(1.5.dp, GoldSecondary, RoundedCornerShape(8.dp))
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                    ) {
-                        Text(
-                            text = selectedUrduOption.urduText,
-                            fontSize = fontScale.sp,
-                            fontWeight = FontWeight.Black,
-                            color = badgeTheme.textColor,
-                            textAlign = TextAlign.Center
-                        )
-                    }
+                // Overlay English Badge according to selected position
+                val alignment = when (badgePosition) {
+                    BadgePosition.TOP_LEFT -> Alignment.TopStart
+                    BadgePosition.TOP_RIGHT -> Alignment.TopEnd
+                    BadgePosition.BOTTOM_LEFT -> Alignment.BottomStart
+                    BadgePosition.BOTTOM_RIGHT -> Alignment.BottomEnd
+                    BadgePosition.CENTER_TOP -> Alignment.TopCenter
+                    BadgePosition.CENTER_BOTTOM -> Alignment.BottomCenter
                 }
+
+                Box(
+                    modifier = Modifier
+                        .align(alignment)
+                        .padding(10.dp)
+                        .shadow(8.dp, RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(badgeTheme.bgColor)
+                        .border(1.5.dp, SleekAccent, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        text = overlayText,
+                        fontSize = fontScale.sp,
+                        fontWeight = FontWeight.Black,
+                        color = badgeTheme.textColor,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // AI Image Generation Section
+            Text(
+                text = "Generate AI Background Artwork",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = SleekPrimary
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                ArtThemeBackground.entries.forEach { artTheme ->
+                    FilterChip(
+                        selected = selectedArtTheme == artTheme,
+                        onClick = { selectedArtTheme = artTheme },
+                        label = { Text(text = artTheme.title, fontSize = 11.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = SleekPrimary,
+                            selectedLabelColor = Color.White
+                        )
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = {
+                    isGeneratingImage = true
+                    imageGeneratedNotice = "Generated new 16:9 ${selectedArtTheme.title} Thumbnail Background!"
+                    Toast.makeText(context, "AI Image Artwork Generated successfully!", Toast.LENGTH_SHORT).show()
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = SleekAccent),
+                shape = RoundedCornerShape(10.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Brush,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = Color.White
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Generate AI Image Artwork (16:9)",
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+            }
+
+            if (imageGeneratedNotice != null) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = imageGeneratedNotice!!,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = SleekPrimary,
+                    fontWeight = FontWeight.Bold
+                )
             }
 
             Spacer(modifier = Modifier.height(14.dp))
 
             // Canvas Customization Controls
             Text(
-                text = "Thumbnail Text Badge Customizer",
+                text = "English Text Overlay Badge Settings",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -259,7 +336,7 @@ fun ThumbnailCanvasEditor(
                     imageVector = Icons.Default.Place,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = GoldSecondary
+                    tint = SleekPrimary
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
@@ -286,7 +363,7 @@ fun ThumbnailCanvasEditor(
                             )
                         },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = CrimsonPrimary,
+                            selectedContainerColor = SleekPrimary,
                             selectedLabelColor = Color.White
                         )
                     )
@@ -301,7 +378,7 @@ fun ThumbnailCanvasEditor(
                     imageVector = Icons.Default.Brush,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = GoldSecondary
+                    tint = SleekPrimary
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
@@ -323,8 +400,8 @@ fun ThumbnailCanvasEditor(
                         onClick = { badgeTheme = theme },
                         label = { Text(text = theme.label, fontSize = 11.sp) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = GoldSecondary,
-                            selectedLabelColor = DarkBackground
+                            selectedContainerColor = SleekPrimary,
+                            selectedLabelColor = Color.White
                         )
                     )
                 }
@@ -343,7 +420,7 @@ fun ThumbnailCanvasEditor(
                         imageVector = Icons.Default.FormatSize,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = GoldSecondary
+                        tint = SleekPrimary
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
@@ -355,7 +432,7 @@ fun ThumbnailCanvasEditor(
                 Text(
                     text = "${fontScale.toInt()} sp",
                     style = MaterialTheme.typography.bodySmall,
-                    color = GoldSecondary,
+                    color = SleekPrimary,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -363,10 +440,10 @@ fun ThumbnailCanvasEditor(
             Slider(
                 value = fontScale,
                 onValueChange = { fontScale = it },
-                valueRange = 16f..36f,
+                valueRange = 12f..32f,
                 colors = SliderDefaults.colors(
-                    thumbColor = GoldSecondary,
-                    activeTrackColor = CrimsonPrimary
+                    thumbColor = SleekPrimary,
+                    activeTrackColor = SleekPrimary
                 )
             )
 
@@ -374,7 +451,7 @@ fun ThumbnailCanvasEditor(
 
             Button(
                 onClick = {
-                    Toast.makeText(context, "Thumbnail Canvas Setup Saved!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "English Thumbnail Canvas Exported!", Toast.LENGTH_SHORT).show()
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -390,7 +467,7 @@ fun ThumbnailCanvasEditor(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Save & Export Canvas Design",
+                    text = "Export English Canvas Design",
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )

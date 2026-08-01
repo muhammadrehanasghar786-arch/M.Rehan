@@ -58,6 +58,7 @@ fun UrduTextCard(
 ) {
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
+    val englishHookText = if (option.englishHook.isNotEmpty()) option.englishHook else if (option.EnglishMeaning.isNotEmpty()) option.EnglishMeaning.uppercase() else option.urduText
 
     Card(
         modifier = modifier
@@ -82,33 +83,28 @@ fun UrduTextCard(
             ) {
                 // Style Tag Badge
                 Surface(
-                    color = when (option.styleType) {
-                        "Shocking" -> CrimsonPrimary.copy(alpha = 0.2f)
-                        "Mysterious" -> Color(0xFF3F51B5).copy(alpha = 0.2f)
-                        "Emotional" -> Color(0xFF9C27B0).copy(alpha = 0.2f)
-                        else -> GoldSecondary.copy(alpha = 0.2f)
-                    },
+                    color = SleekPrimary.copy(alpha = 0.1f),
                     shape = RoundedCornerShape(6.dp)
                 ) {
                     Text(
-                        text = "Option ${option.id} • ${option.styleType}",
+                        text = "Hook ${option.id} • ${option.styleType}",
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         style = MaterialTheme.typography.labelSmall,
-                        color = GoldSecondary,
+                        color = SleekPrimary,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 IconButton(
                     onClick = {
-                        clipboardManager.setText(AnnotatedString(option.urduText))
-                        Toast.makeText(context, "Copied Urdu Text!", Toast.LENGTH_SHORT).show()
+                        clipboardManager.setText(AnnotatedString(englishHookText))
+                        Toast.makeText(context, "Copied English Hook Text!", Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier.testTag("copy_urdu_btn_${option.id}")
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
-                        contentDescription = "Copy Urdu Text",
+                        contentDescription = "Copy Hook Text",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -116,21 +112,20 @@ fun UrduTextCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Main Urdu Text Display Badge
+            // Main English Hook Display Badge
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color.Black)
-                    .border(1.dp, GoldSecondary.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                    .background(SleekPrimary)
                     .padding(vertical = 12.dp, horizontal = 16.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = option.urduText,
-                    fontSize = 26.sp,
+                    text = englishHookText,
+                    fontSize = 18.sp,
                     fontWeight = FontWeight.Black,
-                    color = BadgeYellow,
+                    color = Color.White,
                     textAlign = TextAlign.Center
                 )
             }
@@ -139,20 +134,23 @@ fun UrduTextCard(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = option.transliteration,
+                        text = "English Title Overlay Hook",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Text(
-                        text = option.EnglishMeaning,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    if (option.urduText.isNotEmpty()) {
+                        Text(
+                            text = "Reference: ${option.urduText} (${option.transliteration})",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.width(8.dp))
@@ -161,7 +159,7 @@ fun UrduTextCard(
                     onClick = { onSelectForCanvas(option) },
                     shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = if (isSelected) GoldSecondary else MaterialTheme.colorScheme.onSurface
+                        contentColor = if (isSelected) SleekPrimary else MaterialTheme.colorScheme.onSurface
                     ),
                     modifier = Modifier.testTag("apply_canvas_btn_${option.id}")
                 ) {

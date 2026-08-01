@@ -20,16 +20,18 @@ data class StoryAnalysisResult(
     val generatedPrompt: String = "",
     val negativePrompt: String = "No movie poster style, no close-up faces, no dramatic camera angles, no camera lens effects, no extreme perspective, no fish-eye view, no cropped heads, no cut hands, no extra fingers, no extra limbs, no duplicate characters, no blurry faces, no deformed anatomy, no modern clothing, no modern buildings, no watermark, no logo, no text inside image, no random glowing effects, no cluttered composition, no low quality.",
     val urduTextOptions: List<UrduTextOption> = emptyList(),
+    val englishHookOptions: List<UrduTextOption> = emptyList(),
     val previewImageUrl: String? = null
 )
 
 @JsonClass(generateAdapter = true)
 data class UrduTextOption(
     val id: Int,
-    val urduText: String,        // e.g. "بادشاہ کا آخری راز"
-    val transliteration: String, // e.g. "Badshah Ka Aakhri Raaz"
-    val EnglishMeaning: String,  // e.g. "The King's Final Secret"
-    val styleType: String        // "Mysterious", "Shocking", "Emotional", "High-Stakes", "Suspenseful"
+    val urduText: String = "",        // e.g. "بادشاہ کا آخری راز"
+    val transliteration: String = "", // e.g. "Badshah Ka Aakhri Raaz"
+    val EnglishMeaning: String = "",  // e.g. "The King's Final Secret"
+    val englishHook: String = "",     // e.g. "THE KING'S FINAL SECRET"
+    val styleType: String = "High-CTR" // "Mysterious", "Shocking", "Emotional", "High-Stakes", "Suspenseful"
 )
 
 /**
