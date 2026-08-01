@@ -1,0 +1,6 @@
+{
+  "name": "YouTube Story Thumbnail AI",
+  "description": "Universal AI YouTube Story Thumbnail Prompt Generator & Visual Storytelling Assistant with 5 Urdu thumbnail text options and interactive visual canvas preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
